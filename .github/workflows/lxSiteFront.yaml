@@ -1,0 +1,83 @@
+on:
+  push:
+    branches:
+      - rc_v1.1
+env:
+  HOST: 154.12.249.227
+  USER: lxtec
+  PASSWORD: ${{secrets.LXTEC_PASSWORD}}
+  PORT: 37950
+  PROJECT_DIR: /var/www/html/site/demolxsite
+  CONTAINER_NAME: site-demo
+name: 🚀 Deploy lxSiteAdmin on push
+jobs:
+  web-deploy:
+    name: 🎉 Deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: 🚚 Get latest code
+        uses: actions/checkout@v2
+        with:
+          ref: ${{ github.sha }}
+      - name: ⚡️ Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20'
+      - name: 📦 Install dependencies and Build
+        run: |
+          npm install
+          npm run build
+      - name: 🗜️ Preparar Build
+        run: |
+          cp -r public .next/standalone/
+          cp -r .next/static .next/standalone/.next/
+      - name: 🗜️ Compactar arquivos
+        run: |
+          apt-get update && apt-get install -y zip
+          zip -r gitactions-update.zip .next
+      - name: 🖥️ Permissão pasta
+        uses: appleboy/ssh-action@v1.0.0
+        with:
+          host: ${{env.HOST}}
+          username: ${{env.USER}}
+          password: ${{env.PASSWORD}}
+          port: ${{env.PORT}}
+          script: |
+            sudo -u root chown ${{env.USER}} ${{env.PROJECT_DIR}}
+      - name: Install sshpass
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y sshpass
+      - name: Upload files
+        run: |
+          sudo sshpass -p '${{env.PASSWORD}}' sftp -o StrictHostKeyChecking=no -P ${{env.PORT}} ${{env.USER}}@${{env.HOST}}:${{env.PROJECT_DIR}} <<< $'put gitactions-update.zip'
+      - name: 🖥️ Removendo arquivos e movendo arquivos
+        uses: appleboy/ssh-action@v1.0.0
+        with:
+          host: ${{env.HOST}}
+          username: ${{env.USER}}
+          password: ${{env.PASSWORD}}
+          port: ${{env.PORT}}
+          script: |
+            cd ${{env.PROJECT_DIR}}
+            sudo rm -rf *.js && rm -rf *.css
+      - name: 🖥️ Executando unzip -o
+        uses: appleboy/ssh-action@v1.0.0
+        with:
+          host: ${{env.HOST}}
+          username: ${{env.USER}}
+          password: ${{env.PASSWORD}}
+          port: ${{env.PORT}}
+          script: |
+            cd ${{env.PROJECT_DIR}}
+            sudo -u root unzip -o gitactions-update.zip
+      - name: 🖥️ Reiniciar container
+        uses: appleboy/ssh-action@v1.0.0
+        with:
+          host: ${{env.HOST}}
+          username: ${{env.USER}}
+          password: ${{env.PASSWORD}}
+          port: ${{env.PORT}}
+          script: |
+            cd ${{env.PROJECT_DIR}}
+            sudo docker restart ${{env.CONTAINER_NAME}}
