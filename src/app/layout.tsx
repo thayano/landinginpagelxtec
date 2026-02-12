@@ -27,7 +27,7 @@ export default function RootLayout({
         <div id="dpoeasy-banner">
           <Script
             src="https://cdn.cookies.dponet.com.br?bannerToken=8d22b601c7e8bd57b2ce69ea8e1b53ff"
-            strategy="afterInteractive"
+            strategy="lazyOnload"
           />
         </div>
         <FloatingButtonTemplate />

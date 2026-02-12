@@ -114,7 +114,7 @@ export const Navbar = () => {
         <MenuItem title='Home'>
           <ul className="grid w-[250px] gap-2 md:w-[400px] lg:w-[500px] lg:grid-cols-[.80fr_1fr]">
             <li className="row-span-3 rounded-lg bg-blue-950 hover:bg-blue-900">
-              <a
+              <Link
                 className="outline-hidden flex size-full select-none flex-col justify-end rounded-md from-muted/50 text-white to-muted p-6 no-underline focus:shadow-md"
                 href="/"
               >
@@ -124,7 +124,7 @@ export const Navbar = () => {
                 <p className="text-sm leading-tight text-gray-300">
                   Sua parceira estratégica para impulsionar eficiência, crescimento e sustentabilidade.
                 </p>
-              </a>
+              </Link>
             </li>
             <Link href={"#"} className="rounded-lg py-2 px-4 hover:bg-gray-100">
               <p className='font-medium'>Quem Somos?</p>
@@ -165,7 +165,7 @@ export const Navbar = () => {
               >
                 <p className='font-medium'>{component.title}</p>
                 <span className='text-gray-700 text-sm'>{component.description}</span>
-                
+
               </Link>
             ))}
           </ul>
@@ -185,31 +185,31 @@ export const Navbar = () => {
                 </span>
               </Link>
             </li>
-              <Link
-                href={"/servicos"} 
-                className="rounded-lg p-2 py-2 px-4 hover:bg-gray-100"
-              >
-                <p className='font-medium'>Conheça nossas soluções</p>
-                <span className='text-gray-700 text-sm'>
-                  Somos especialistas em desenvolver, implementar e administrar tecnologias que impulsionam eficiência, promovem crescimento sustentável e simplificam processos.
-                </span>
-              </Link>
+            <Link
+              href={"/servicos"}
+              className="rounded-lg p-2 py-2 px-4 hover:bg-gray-100"
+            >
+              <p className='font-medium'>Conheça nossas soluções</p>
+              <span className='text-gray-700 text-sm'>
+                Somos especialistas em desenvolver, implementar e administrar tecnologias que impulsionam eficiência, promovem crescimento sustentável e simplificam processos.
+              </span>
+            </Link>
           </ul>
         </MenuItem>
         <MenuItem title='Atendimento'>
           <ul className="grid w-[250px] gap-2 md:w-[400px] lg:w-[500px] lg:grid-cols-[.80fr_1fr]">
             <li className="row-span-3 rounded-lg bg-teal-300 hover:bg-teal-400 transition-all">
-                <Link
-                  className="outline-hidden flex size-full select-none flex-col justify-end rounded-md from-muted/50 to-muted p-6 no-underline focus:shadow-md"
-                  href="/"
-                >
-                  <div className="mb-2 mt-4 text-lg font-medium">
-                    Precisa de suporte?
-                  </div>
-                  <p className="text-sm leading-tight text-gray-700">
-                    Estamos aqui para ajudar. Explore nossas opções de contato.
-                  </p>
-                </Link>
+              <Link
+                className="outline-hidden flex size-full select-none flex-col justify-end rounded-md from-muted/50 to-muted p-6 no-underline focus:shadow-md"
+                href="/"
+              >
+                <div className="mb-2 mt-4 text-lg font-medium">
+                  Precisa de suporte?
+                </div>
+                <p className="text-sm leading-tight text-gray-700">
+                  Estamos aqui para ajudar. Explore nossas opções de contato.
+                </p>
+              </Link>
             </li>
             <Link
               href="https://get.teamviewer.com/lxtec"
@@ -217,14 +217,14 @@ export const Navbar = () => {
             >
               <p className='font-medium'>TeamViewer</p>
               <span className='text-gray-700 text-sm'>
-                  Inicie uma sessão de suporte para receber ajuda instantânea em seu computador.
+                Inicie uma sessão de suporte para receber ajuda instantânea em seu computador.
               </span>
             </Link>
             <Link href="https://atendimento.lxtec.com.br/login" className="rounded-lg py-2 px-4 hover:bg-gray-100">
-                <p className='font-medium'>Portal de Chamados</p>
-                <span className='text-gray-700 text-sm'>
-                  Abra um novo chamado ou verifique o andamento de suas solicitações.
-                </span>
+              <p className='font-medium'>Portal de Chamados</p>
+              <span className='text-gray-700 text-sm'>
+                Abra um novo chamado ou verifique o andamento de suas solicitações.
+              </span>
             </Link>
             <Link href="https://wa.me/556733261043?text=Olá, preciso de ajuda!" className="rounded-lg py-2 px-4 hover:bg-gray-100">
               <p className='font-medium'>WhatsApp</p>

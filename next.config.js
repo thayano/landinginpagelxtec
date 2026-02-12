@@ -12,7 +12,9 @@ const config = {
   experimental: {
     serverComponentsExternalPackages: ['@electric-sql/pglite'],
   },
-
+  images: {
+    formats: ['image/avif', 'image/webp'],
+  },
 };
 
 export default config;

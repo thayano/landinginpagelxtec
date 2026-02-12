@@ -16,7 +16,8 @@ export const Hero = () => {
         placeholder="blur"
         priority
         fill
-        sizes="100vw"
+        sizes="(max-width: 640px) 100vw, (max-width: 768px) 100vw, (max-width: 1024px) 100vw, 100vw"
+        quality={70}
         style={{
           objectFit: 'cover',
         }}
